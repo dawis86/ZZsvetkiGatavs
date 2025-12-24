@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziemassvētku Brīnums</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;800&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#02040a;
+  --gold:#f5d37a;
+  --red:#8b1d18;
+  --white:#ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:radial-gradient(circle at center, #0b1020 0%, var(--bg) 75%);
+  height:100vh;
+  overflow:hidden;
+  font-family:'Playfair Display', serif;
+  color:var(--white);
+}
+
+/* ===== KINEMATOGRĀFISKS FONS (Dziļums) ===== */
+.space{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(245,211,122,.08), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(139,29,24,.06), transparent 45%);
+  opacity: 0;
+  animation:space-breathe 18s ease-in-out infinite alternate, fadeInBackground 5s ease-in-out forwards;
+  pointer-events:none; /* Lai netraucētu klikšķiem */
+}
+
+/* Fona elpošanas animācija (lēna tālummaiņa) */
+@keyframes space-breathe{
+  from{transform:scale(1)}
+  to{transform:scale(1.08)}
+}
+
+@keyframes fadeInBackground {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== ZIEMEĻBLĀZMAS EFEKTS ===== */
+/* Krāsaini mākoņi, kas lēni kustas fonā */
+.aurora{
+  position:absolute;
+  inset:-40%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(245,211,122,.12), transparent 55%),
+    radial-gradient(circle at 70% 60%, rgba(139,29,24,.08), transparent 50%);
+  mix-blend-mode:screen;
+  opacity: 0;
+  animation:auroraMove 30s linear infinite alternate, fadeInBackground 5s ease-in-out forwards;
+}
+
+@keyframes auroraMove{
+  to{transform:translate3d(-8%,6%,0)}
+}
+
+/* ===== DIEVIŠĶIE STARI (Gaismas stabi) ===== */
+/* Rotējošs gradients, kas rada gaismas staru efektu no augšas */
+.god-rays{
+  position:absolute;
+  inset:0;
+  background:conic-gradient(
+    from 180deg at 50% -10%,
+    transparent 40%,
+    rgba(255,255,255,.04) 48%,
+    rgba(255,255,255,.08) 50%,
+    rgba(255,255,255,.04) 52%,
+    transparent 60%
+  );
+  opacity: 0;
+  animation:ray-sway 16s ease-in-out infinite alternate, fadeInBackground 5s ease-in-out forwards;
+  pointer-events:none;
+}
+
+@keyframes ray-sway{
+  from{transform:rotate(-2deg)}
+  to{transform:rotate(2deg)}
+}
+
+/* ===== SNIEGA GAISMAS CEĻŠ (DIAGONĀLE) ===== */
+.snow-path {
+  position: absolute;
+  bottom: -20%;
+  right: -20%;
+  width: 140vmax;
+  height: 50vmax;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.1) 45%,
+    transparent 70%
+  );
+  transform: rotate(-40deg);
+  filter: blur(90px);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  animation: path-appear 5s ease-out forwards 0.5s, path-breathe 12s ease-in-out infinite alternate;
+}
+
+@keyframes path-appear { to { opacity: 1; } }
+@keyframes path-breathe { 0% { opacity: 0.8; transform: rotate(-40deg) scale(1); } 100% { opacity: 0.5; transform: rotate(-40deg) scale(1.05); } }
+
+/* ===== SKATUVES KONTEINERS ===== */
+/* Centrālais konteiners, kas tur tekstu un nodrošina 3D perspektīvu */
+.stage{
+  position:relative;
+  z-index:5;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:1400px;
+}
+
+.text{
+  transform-style:preserve-3d;
+  text-align:center;
+}
+
+/* ===== TEKSTA STILI UN ANIMĀCIJAS ===== */
+/* Sākuma stāvoklis tekstam: neredzams, nobīdīts un izplūdis */
+.line{
+  opacity:0;
+  transform:
+    translateY(40px)
+    translateZ(-220px)
+    rotateX(18deg);
+  filter:blur(25px);
+}
+
+/* Beigu stāvoklis tekstam: redzams, savā vietā un ass */
+.line.show{
+  opacity:1;
+  transform:
+    translateY(0)
+    translateZ(0)
+    rotateX(0);
+  filter:blur(0);
+  transition:all 2.6s cubic-bezier(.16,1,.3,1);
+}
+
+/* Lielais virsraksts */
+.line.big{
+  font-size:7vmin;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-shadow:
+    0 0 25px rgba(245,211,122,.45),
+    0 0 80px rgba(245,211,122,.25);
+}
+
+/* Vidējā teksta rinda */
+.line.mid{
+  font-size:4vmin;
+  margin-top:1.6rem;
+  color:var(--gold);
+}
+
+/* Beigu apsveikuma teksts */
+.line.final{
+  margin-top:6rem;
+  font-family:'Montserrat',sans-serif;
+  letter-spacing:.35em;
+  font-size:10vmin;
+  font-weight:500;
+}
+
+/* ===== GADS 2026 ===== */
+.year{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:'Montserrat',sans-serif;
+  font-size:1.2rem;
+  letter-spacing:0.8em;
+  color:rgba(255,255,255,0.3);
+  opacity:0;
+  transition:all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor:pointer;
+  z-index:10;
+}
+.year.visible{opacity:1;}
+.year:hover{
+  color:var(--gold);
+  text-shadow:0 0 20px var(--gold);
+  letter-spacing:1.2em;
+}
+
+/* ===== MIRDZUMA EFEKTS (Shimmer) ===== */
+/* Pārvieto spīdumu pāri tekstam */
+.shimmer{
+  background:linear-gradient(
+    120deg,
+    #fff 0%,
+    var(--gold) 40%,
+    #fff 80%
+  );
+  background-size:300% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.shimmer.show{
+  animation:shine 4s linear infinite, text-blink 2.5s ease-in-out infinite alternate;
+  animation-delay: 0s, 2.6s;
+}
+
+@keyframes shine{
+  to{background-position:300% center;}
+}
+
+/* Teksta mirgošanas/elpošanas animācija */
+@keyframes text-blink{
+  0%{opacity:1; filter:drop-shadow(0 0 15px rgba(245,211,122,0.9));}
+  100%{opacity:0.4; filter:drop-shadow(0 0 2px rgba(245,211,122,0.2));}
+}
+
+/* ===== CANVAS (Audekls) ===== */
+/* Elementi zīmēšanai ar JavaScript (sniegs, eglīte) */
+canvas{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+}
+
+/* ===== MAĢISKĀ EGLĪTE ===== */
+#tree{
+  position:fixed;
+  left:-5vh;
+  bottom:-5vh;
+  width:45vh;
+  height:55vh;
+  pointer-events:none;
+  z-index:6;
+  filter:drop-shadow(0 0 25px rgba(245,211,122,.35));
+}
+
+@media(max-width:768px){
+  .line.big{font-size:2.4rem}
+  .line.mid{font-size:1.6rem}
+}
+
+/* ===== FULLSCREEN BUTTON ===== */
+.fullscreen-btn {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  z-index: 100;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: all 0.4s ease;
+  color: rgba(255,255,255,0.7);
+}
+.fullscreen-btn:hover {
+  opacity: 1;
+  color: var(--gold);
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px var(--gold));
+}
+.fullscreen-btn svg {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+}
+
+/* ===== START SCREEN ===== */
+#start-screen {
+  position: fixed;
+  inset: 0;
+  background: #02040a;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 1s ease;
+}
+#start-screen.hidden { opacity: 0; pointer-events: none; }
+#start-screen h1 { font-size: 6vmin; color: var(--gold); margin-bottom: 1rem; text-align: center; }
+#start-screen p { font-family: 'Montserrat', sans-serif; letter-spacing: 0.3em; color: var(--white); animation: pulse-text 2s infinite; }
+@keyframes pulse-text { 50% { opacity: 0.5; } }
+
+/* Apturēt animācijas līdz startam */
+body:not(.started) .space, body:not(.started) .aurora, body:not(.started) .god-rays, body:not(.started) .snow-path { animation-play-state: paused !important; }
+</style>
+</head>
+
+<body>
+
+<!-- Fona slāņi atmosfērai -->
+<div id="start-screen">
+  <h1>Ziemassvētku Brīnums</h1>
+  <p>PIESKARIES, LAI SĀKTU</p>
+</div>
+
+<div class="space"></div>
+<div class="aurora"></div>
+<div class="god-rays"></div>
+<div class="snow-path"></div>
+<canvas id="fx"></canvas>   <!-- Audekls sniegam un daļiņām -->
+<canvas id="tree"></canvas> <!-- Audekls eglītei -->
+
+<!-- Teksta saturs -->
+<div class="stage">
+  <div class="text" id="text">
+    <div class="line big" id="t1">
+      Ir mirkļi,<br>kas nav izskaidrojami.
+    </div>
+    <div class="line mid" id="t2">
+      Tie vienkārši notiek.
+    </div>
+    <div class="line final shimmer" id="t3">
+      PRIECĪGUS ZIEMASSVĒTKUS
+    </div>
+  </div>
+</div>
+<div class="year" id="year">2026</div>
+<div class="fullscreen-btn" id="fsBtn" title="Pilnekrāns">
+  <svg viewBox="0 0 24 24">
+    <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+  </svg>
+</div>
+<audio id="bgMusic" loop muted>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ===== TEKSTA SECĪBA (Laika nobīdes) ===== */
+/* Parāda teksta rindas vienu pēc otras ar noteiktu aizturi */
+function startSequence() {
+  setTimeout(()=>t1.classList.add('show'),5000);
+  setTimeout(()=>t2.classList.add('show'),7500);
+  setTimeout(()=>{
+    t3.classList.add('show','pulse');
+    triggerExplosion();
+  },10500);
+  setTimeout(()=>{
+    document.getElementById('year').classList.add('visible');
+  }, 12000);
+}
+
+/* ===== DAĻIŅU SISTĒMA (Sniegs un zelts) ===== */
+const canvas=document.getElementById('fx');
+const ctx=canvas.getContext('2d');
+let w,h,mouse={x:0,y:0};
+const particles=[];
+const explosionParticles=[];
+
+function resize(){
+  w=canvas.width=innerWidth;
+  h=canvas.height=innerHeight;
+}
+resize();
+addEventListener('resize',resize);
+addEventListener('mousemove',e=>mouse={x:e.clientX,y:e.clientY});
+
+/* Klase, kas definē vienu daļiņu (sniegpārslu) */
+class Particle{
+  constructor(){
+    this.reset(true);
+  }
+  /* Atiestata daļiņas pozīciju un īpašības */
+  reset(start){
+    this.z=Math.random(); /* Dziļums (cik tālu ir daļiņa) */
+    this.x=Math.random()*w; /* Horizontālā pozīcija */
+    this.y=start?Math.random()*h:-20; /* Vertikālā pozīcija */
+    this.r=this.z>0.8?3+Math.random()*3:1+Math.random()*1.5; /* Izmērs atkarībā no dziļuma */
+    this.speed=this.z>0.8?2.5:0.6+this.z*1.2; /* Ātrums */
+    this.alpha=0.3+this.z*0.5; /* Caurspīdīgums */
+    this.gold=Math.random()>.85; /* Vai daļiņa ir zelta krāsā? */
+    this.swing=Math.random()*Math.PI*2; /* Šūpošanās fāze */
+  }
+  /* Atjaunina pozīciju katrā kadrā */
+  update(wind){
+    this.y+=this.speed;
+    this.x+=Math.sin(this.swing)*.6 + wind*this.z*1.8; /* Pievieno vēja efektu */
+    this.swing+=.02;
+    if(this.y>h+30) this.reset(); /* Ja nokrīt zem ekrāna, sākt no augšas */
+  }
+  /* Uzzīmē daļiņu uz ekrāna */
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle=this.gold
+      ?`rgba(245,211,122,${this.alpha})`
+      :`rgba(255,255,255,${this.alpha})`;
+    ctx.shadowBlur=this.gold?18:0;
+    ctx.shadowColor='rgba(245,211,122,.8)';
+    ctx.fill();
+  }
+}
+
+/* Sprādziena daļiņa */
+class ExplosionParticle {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 6 + 2;
+    this.vx = Math.cos(angle) * speed;
+    this.vy = Math.sin(angle) * speed;
+    this.alpha = 1;
+    this.decay = Math.random() * 0.015 + 0.005;
+    this.size = Math.random() * 4 + 2;
+    this.gravity = 0.1;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += this.gravity;
+    this.alpha -= this.decay;
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = '#f5d37a';
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = '#f5d37a';
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+/* 2026 Interaktivitāte */
+const yearEl = document.getElementById('year');
+yearEl.addEventListener('mouseenter', () => {
+  const rect = yearEl.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  for(let i=0; i<50; i++){
+    explosionParticles.push(new ExplosionParticle(cx, cy));
+  }
+});
+
+function triggerExplosion(){
+  for(let i=0; i<150; i++){
+    explosionParticles.push(new ExplosionParticle(w/2, h/2));
+  }
+}
+
+/* Izveidojam 240 daļiņas */
+for(let i=0;i<240;i++)particles.push(new Particle());
+
+/* Galvenais animācijas cikls sniegam */
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  const wind=(mouse.x-w/2)*0.002;
+  particles.forEach(p=>{
+    p.update(wind);
+    p.draw();
+  });
+  
+  for(let i=explosionParticles.length-1; i>=0; i--){
+    const p = explosionParticles[i];
+    p.update();
+    p.draw();
+    if(p.alpha <= 0) explosionParticles.splice(i, 1);
+  }
+  
+  requestAnimationFrame(animate);
+}
+// animate(); // Tiks izsaukts pēc starta
+
+/* ===== MAĢISKĀ GAISMAS EGLĪTE ===== */
+const treeCanvas = document.getElementById('tree');
+const tctx = treeCanvas.getContext('2d');
+
+const lights = [];
+let TREE_HEIGHT, TREE_BASE, CENTER_X, BASE_Y;
+
+function updateTreeDims(){
+  TREE_HEIGHT = treeCanvas.height * 0.85;
+  TREE_BASE = treeCanvas.width * 0.7;
+  CENTER_X = treeCanvas.width / 2;
+  BASE_Y = treeCanvas.height - 20;
+}
+
+function resizeTree(){
+  treeCanvas.width = treeCanvas.offsetWidth;
+  treeCanvas.height = treeCanvas.offsetHeight;
+  updateTreeDims();
+  lights.forEach(l => l.reset());
+}
+resizeTree();
+addEventListener('resize', resizeTree);
+
+/* Klase vienai gaismiņai eglītē */
+class Light{
+  constructor(level){
+    this.level = level;
+    this.reset();
+  }
+  /* Aprēķina gaismiņas pozīciju konusa formā */
+  reset(){
+    const spread = (1 - this.level) * TREE_BASE;
+    this.x = CENTER_X + (Math.random() - 0.5) * spread;
+    this.y = BASE_Y - this.level * TREE_HEIGHT + Math.random()*8;
+    this.r = Math.random()*1.8 + 0.8;
+    this.phase = Math.random()*Math.PI*2;
+    this.speed = Math.random()*0.015 + 0.004; /* Mirgošanas ātrums */
+    this.gold = Math.random() > 0.6;
+  }
+  /* Atjaunina mirgošanu */
+  update(t){
+    this.phase += this.speed;
+    this.alpha = 0.4 + Math.sin(this.phase + t)*0.4;
+  }
+  /* Uzzīmē gaismiņu */
+  draw(){
+    tctx.beginPath();
+    tctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+    tctx.fillStyle = this.gold
+      ? `rgba(245,211,122,${this.alpha})`
+      : `rgba(200,255,230,${this.alpha})`;
+    tctx.shadowBlur = 18;
+    tctx.shadowColor = 'rgba(245,211,122,.8)';
+    tctx.fill();
+  }
+}
+
+/* Izveidojam eglītes slāņus ar 220 gaismiņām */
+for(let i=0;i<220;i++){
+  const level = Math.random();
+  lights.push(new Light(level));
+}
+
+/* Funkcija zvaigznes zīmēšanai eglītes galotnē */
+function drawStar(t){
+  const y = BASE_Y - TREE_HEIGHT - 18;
+  const pulse = 1 + Math.sin(t*2)*0.08;
+  tctx.save();
+  tctx.translate(CENTER_X, y);
+  tctx.scale(pulse, pulse);
+  tctx.beginPath();
+  for(let i=0;i<5;i++){
+    tctx.lineTo(
+      Math.cos((18+i*72)*Math.PI/180)*10,
+      -Math.sin((18+i*72)*Math.PI/180)*10
+    );
+    tctx.lineTo(
+      Math.cos((54+i*72)*Math.PI/180)*4,
+      -Math.sin((54+i*72)*Math.PI/180)*4
+    );
+  }
+  tctx.closePath();
+  tctx.fillStyle='rgba(255,240,200,.95)';
+  tctx.shadowBlur=40;
+  tctx.shadowColor='rgba(255,220,150,1)';
+  tctx.fill();
+  tctx.restore();
+}
+
+/* Eglītes animācijas cikls */
+let time = 0;
+function animateTree(){
+  time += 0.02;
+  tctx.clearRect(0,0,treeCanvas.width,treeCanvas.height);
+
+  lights.forEach(l=>{
+    l.update(time);
+    l.draw();
+  });
+
+  drawStar(time);
+
+  requestAnimationFrame(animateTree);
+}
+// animateTree(); // Tiks izsaukts pēc starta
+
+/* ===== FULLSCREEN LOGIC ===== */
+const fsBtn = document.getElementById('fsBtn');
+fsBtn.addEventListener('click', () => {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(e => console.log(e));
+  } else {
+    document.exitFullscreen();
+  }
+});
+
+/* ===== AUDIO AUTOPLAY LOGIC ===== */
+const audio = document.getElementById('bgMusic');
+audio.volume = 0.4;
+
+document.getElementById('start-screen').addEventListener('click', function() {
+  this.classList.add('hidden');
+  document.body.classList.add('started');
+  
+  // Sākam animācijas
+  animate();
+  animateTree();
+  startSequence();
+  
+  // Sākam mūziku
+  audio.muted = false;
+  audio.play().catch(e => console.log(e));
+  
+  setTimeout(() => this.remove(), 1500);
+});
+</script>
+
+</body>
+</html>
